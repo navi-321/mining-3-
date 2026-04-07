@@ -1,0 +1,294 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@300;400;500;600&display=swap');
+
+:root {
+  --slate: #1E293B;
+  --slate-light: #334155;
+  --slate-dark: #0F172A;
+  --amber: #F59E0B;
+  --amber-light: #FCD34D;
+  --amber-muted: #F59E0B99;
+  --pearl: #F8FAFC;
+  --pearl-warm: #F1F5F9;
+  --emerald: #10B981;
+  --emerald-dim: #10B98133;
+  --radius: 0.75rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--pearl);
+  color: var(--slate);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── TYPOGRAPHY ── */
+.font-serif {
+  font-family: 'Playfair Display', serif;
+}
+
+/* ── HERO OVERLAY FADE ── */
+@keyframes overlayFadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-data-overlay {
+  opacity: 0;
+  animation: overlayFadeIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) 2s forwards;
+}
+
+.hero-headline {
+  opacity: 0;
+  animation: overlayFadeIn 1s cubic-bezier(0.22, 1, 0.36, 1) 3s forwards;
+}
+
+/* ── SCROLL REVEAL ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* stagger children */
+.stagger-children > *:nth-child(1) { transition-delay: 0ms; }
+.stagger-children > *:nth-child(2) { transition-delay: 120ms; }
+.stagger-children > *:nth-child(3) { transition-delay: 240ms; }
+.stagger-children > *:nth-child(4) { transition-delay: 360ms; }
+
+/* ── GLASSMORPHISM ── */
+.glass-slate {
+  background: rgba(30, 41, 59, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+.glass-pearl {
+  background: rgba(248, 250, 252, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(30, 41, 59, 0.1);
+}
+
+/* ── DATA CALLOUT ── */
+.data-callout {
+  border-left: 3px solid var(--emerald);
+  background: var(--emerald-dim);
+}
+
+/* ── MONITOR PULSE ── */
+@keyframes pulse-emerald {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+  50%       { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+}
+
+.pulse-emerald {
+  animation: pulse-emerald 2s ease-in-out infinite;
+}
+
+/* ── LIXIVIANT FLOW ANIMATION ── */
+@keyframes flowDown {
+  0%   { stroke-dashoffset: 200; opacity: 0.3; }
+  50%  { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0.3; }
+}
+
+.flow-path {
+  stroke-dasharray: 200;
+  animation: flowDown 3s linear infinite;
+}
+
+@keyframes flowUp {
+  0%   { stroke-dashoffset: -200; opacity: 0.3; }
+  50%  { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0.3; }
+}
+
+.flow-path-up {
+  stroke-dasharray: 200;
+  animation: flowUp 3s linear infinite;
+}
+
+/* ── ZIGZAG DIVIDER ── */
+.zigzag-divider {
+  background: 
+    linear-gradient(135deg, var(--pearl) 25%, transparent 25%) -20px 0,
+    linear-gradient(225deg, var(--pearl) 25%, transparent 25%) -20px 0,
+    linear-gradient(315deg, var(--pearl) 25%, transparent 25%),
+    linear-gradient(45deg, var(--pearl) 25%, transparent 25%);
+  background-size: 40px 40px;
+  background-color: var(--amber);
+  height: 40px;
+  width: 100%;
+}
+
+/* ── SANDSTONE RULE ── */
+.amber-rule {
+  border-color: var(--amber);
+  opacity: 0.4;
+}
+
+/* ── FORM STYLES ── */
+.form-input {
+  background: rgba(248, 250, 252, 0.8);
+  border: 1.5px solid rgba(30, 41, 59, 0.15);
+  color: var(--slate);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--amber);
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+}
+
+.form-input::placeholder {
+  color: rgba(30, 41, 59, 0.4);
+}
+
+/* ── TOGGLE ── */
+.toggle-btn {
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.toggle-btn.active {
+  background: var(--slate);
+  color: var(--pearl);
+}
+
+.toggle-btn:not(.active) {
+  background: transparent;
+  color: var(--slate);
+  border: 1.5px solid rgba(30, 41, 59, 0.2);
+}
+
+/* ── COMPLIANCE TIMELINE ── */
+.timeline-line {
+  background: linear-gradient(to bottom, var(--amber), var(--emerald));
+}
+
+/* ── SECTION ALTERNATING ── */
+.section-slate {
+  background-color: var(--slate);
+  color: var(--pearl);
+}
+
+.section-pearl {
+  background-color: var(--pearl);
+  color: var(--slate);
+}
+
+.section-warm {
+  background-color: var(--pearl-warm);
+  color: var(--slate);
+}
+
+/* ── HOVER EFFECTS ── */
+.cta-primary {
+  background: var(--amber);
+  color: var(--slate);
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cta-primary:hover {
+  background: var(--amber-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(245, 158, 11, 0.3);
+}
+
+.cta-secondary {
+  border: 1.5px solid var(--amber);
+  color: var(--amber);
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cta-secondary:hover {
+  background: rgba(245, 158, 11, 0.08);
+  transform: translateY(-2px);
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--pearl); }
+::-webkit-scrollbar-thumb { background: var(--amber); border-radius: 3px; }
+
+/* ── NAV SCROLL STATE ── */
+.nav-scrolled {
+  background: rgba(30, 41, 59, 0.95);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 rgba(245, 158, 11, 0.15);
+}
+
+/* ── SATELLITE IMAGE TIMELAPSE SHIMMER ── */
+@keyframes shimmer {
+  0%   { opacity: 0.6; }
+  50%  { opacity: 1; }
+  100% { opacity: 0.6; }
+}
+
+.timelapse-shimmer {
+  animation: shimmer 4s ease-in-out infinite;
+}
+
+/* ── COUNT UP ── */
+@keyframes countUp {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.count-up {
+  animation: countUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ── WELLHEAD DOT ── */
+@keyframes dotPulse {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50%       { transform: scale(1.5); opacity: 1; }
+}
+
+.wellhead-dot {
+  animation: dotPulse 3s ease-in-out infinite;
+}
